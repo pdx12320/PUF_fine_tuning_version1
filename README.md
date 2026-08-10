@@ -19,7 +19,7 @@ allocate experimental effort to a smaller, ranked candidate set.
 
 > **In an internal 1:200 screening benchmark, LAMAR recovered 46 computational
 > positives among the top 161 ranked candidates. Random selection would recover
-> approximately 0.8, corresponding to a 57-fold enrichment.**
+> approximately 0.8.**
 
 ![Candidate enrichment under a fixed experimental budget](igem_drylab_wiki/assets/candidate_enrichment.svg)
 

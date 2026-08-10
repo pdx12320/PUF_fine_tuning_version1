@@ -8,9 +8,9 @@ model ranks candidate editing contexts before wet-lab validation.
 
 ![AI-guided sequence prioritization workflow](assets/ai_guided_rna_design.svg)
 
-| 2.82 million sites screened | 57-fold enrichment | 46 of 161 recovered |
+| 2.82 million sites screened | 28.6% precision at 161 | 46 of 161 recovered |
 | ---: | ---: | ---: |
-| Expression-supported strict computational negatives | Relative to random selection in the internal 1:200 benchmark | Computational positives within the Top 161 |
+| Expression-supported strict computational negatives | Internal 1:200 candidate-ranking benchmark | Computational positives within the Top 161 |
 
 This dry-lab project evaluates one decision layer in programmable RNA editing:
 choosing which sequence contexts should move forward to PUF-APOBEC experiments.
@@ -225,9 +225,8 @@ use PUF motif compatibility to select, exclude or hard-mine negatives.
 
 The background prevalence was approximately 0.5%. Random selection of 161
 candidates would therefore recover approximately 0.8 computational positives.
-Recovering 46 corresponds to approximately **57-fold enrichment**. This result
-describes recovery of RNA-seq-derived computational labels, not confirmed
-PUF-APOBEC editing outcomes.
+This result describes recovery of RNA-seq-derived computational labels, not
+confirmed PUF-APOBEC editing outcomes.
 
 ### Evaluation at realistic prevalence
 
