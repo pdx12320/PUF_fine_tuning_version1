@@ -15,6 +15,26 @@ should move forward to PUF-APOBEC testing.
 The model does not replace experiments. It reduces the search space and helps
 allocate experimental effort to a smaller, ranked candidate set.
 
+### The result in one view
+
+> **In an internal 1:200 screening benchmark, LAMAR recovered 46 computational
+> positives among the top 161 ranked candidates. Random selection would recover
+> approximately 0.8.**
+
+![Candidate enrichment under a fixed experimental budget](igem_drylab_wiki/assets/candidate_enrichment.svg)
+
+| Candidate budget | Computational positives recovered | Precision |
+| ---: | ---: | ---: |
+| Top 10 | 7 | 70.0% |
+| Top 50 | 25 | 50.0% |
+| Top 100 | 40 | 40.0% |
+| Top 161 | 46 | 28.6% |
+
+This follow-up ranking analysis used the CU5.17 computational positives with
+corrected editing efficiency greater than 0.10 and expression-supported strict
+computational negatives. It is an internal diagnostic benchmark, not a second
+locked-test claim or prospective experimental validation.
+
 ## Project motivation
 
 > **Takeaway:** Programmable editors need both molecular targeting and an
@@ -65,7 +85,8 @@ performance remain separate design criteria.
 
 ![Locked-test average precision comparison](igem_drylab_wiki/assets/model_performance.svg)
 
-LoRA LAMAR increased locked-test average precision (AP) to **0.171958**.
+In the original prespecified evaluation, LoRA LAMAR increased locked-test
+average precision (AP) to **0.171958**.
 The corresponding values were 0.006598 for k-mer logistic regression,
 0.013912 for the convolutional neural network and 0.064390 for frozen LAMAR.
 Full fine-tuning reached 0.096254.
@@ -85,6 +106,16 @@ false-positive budget. At the frozen operating point, it achieved:
 The model returned 42 candidates from the locked test. Twenty were
 computational positives and 22 were strict computational negatives. These are
 computational labels, not experimentally verified outcomes.
+
+### What this means for experimental triage
+
+The original 1:1000 benchmark tested performance at rare-event prevalence. The
+separate 1:200 ranking diagnostic asked a more practical question: how many
+computational positives would be recovered if the wet lab could test only the
+top 10, 50, 100 or 161 candidates? The recommended rank-2 LoRA diagnostic
+recovered 7, 25, 40 and 46 computational positives at those respective budgets.
+The result supports LAMAR as a prioritization layer, while leaving PUF-binding,
+off-target assessment and editing validation to the experimental workflow.
 
 ## How LAMAR ranks a candidate
 
@@ -146,6 +177,7 @@ to inspect the evidence, reproduce the workflow or assess its limitations.
 | Calibration set | 165 positives + 165,000 negatives |
 | Locked test | 161 positives + 161,000 negatives |
 | Selected model | Center-pooled LAMAR with q/k/v/o LoRA, rank 4 |
+| Internal 1:200 ranking diagnostic | 46 computational positives in the Top 161 |
 
 Accuracy is not emphasized because the 1:1000 task is dominated by the
 negative class.
@@ -431,3 +463,7 @@ Pooled-read screening statistics are not biological-replicate validation.
 
 Prospective evaluation should freeze the model, calibration function and
 operating threshold before new labels are inspected.
+
+The later 1:200 ranking analysis was used to compare training ratios and LoRA
+ranks. It is therefore reported as an internal diagnostic benchmark rather than
+an independent locked evaluation.
