@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">LAMAR enriches computational RNA-editing positives under a fixed candidate budget</title>
+  <desc id="desc">At a budget of 161 candidates, random selection is expected to recover 0.8 computational positives, whereas LAMAR recovered 46, a 57-fold enrichment. Precision at 10, 50, 100 and 161 candidates was 70, 50, 40 and 28.6 percent.</desc>
+  <rect width="1200" height="520" rx="24" fill="#f7fafc"/>
+  <text x="60" y="62" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#102a43">Candidate enrichment at fixed experimental budgets</text>
+  <text x="60" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#486581">Internal 1:200 benchmark | 161 positives | 32,200 strict negatives</text>
+
+  <rect x="60" y="132" width="500" height="190" rx="18" fill="#ffffff" stroke="#d9e2ec" stroke-width="2"/>
+  <text x="92" y="174" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#486581">EXPECTED POSITIVES IN TOP 161</text>
+  <text x="92" y="224" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#627d98">Random selection</text>
+  <rect x="285" y="202" width="8" height="28" rx="4" fill="#9fb3c8"/>
+  <text x="309" y="225" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#486581">0.8</text>
+  <text x="92" y="282" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#102a43">LAMAR ranking</text>
+  <rect x="285" y="260" width="220" height="28" rx="7" fill="#16a085"/>
+  <text x="515" y="283" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#087f5b">46</text>
+
+  <rect x="590" y="132" width="550" height="190" rx="18" fill="#102a43"/>
+  <text x="865" y="205" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" fill="#5eead4">57×</text>
+  <text x="865" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#ffffff">enrichment over random selection</text>
+  <text x="865" y="282" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#bcccdc">46 recovered versus 0.8 expected</text>
+
+  <text x="60" y="374" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#102a43">Precision at each candidate budget</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="60" y="420" font-size="17" fill="#486581">Top 10</text>
+    <rect x="150" y="400" width="350" height="25" rx="6" fill="#16a085"/>
+    <text x="516" y="420" font-size="18" font-weight="700" fill="#087f5b">70%</text>
+
+    <text x="60" y="462" font-size="17" fill="#486581">Top 50</text>
+    <rect x="150" y="442" width="250" height="25" rx="6" fill="#2cb1a1"/>
+    <text x="416" y="462" font-size="18" font-weight="700" fill="#087f5b">50%</text>
+
+    <text x="650" y="420" font-size="17" fill="#486581">Top 100</text>
+    <rect x="750" y="400" width="200" height="25" rx="6" fill="#57c4b6"/>
+    <text x="966" y="420" font-size="18" font-weight="700" fill="#087f5b">40%</text>
+
+    <text x="650" y="462" font-size="17" fill="#486581">Top 161</text>
+    <rect x="750" y="442" width="143" height="25" rx="6" fill="#8bd8ce"/>
+    <text x="909" y="462" font-size="18" font-weight="700" fill="#087f5b">28.6%</text>
+  </g>
+  <text x="1140" y="500" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#829ab1">Computational labels, not prospective experimental validation</text>
+</svg>

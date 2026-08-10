@@ -8,6 +8,10 @@ model ranks candidate editing contexts before wet-lab validation.
 
 ![AI-guided sequence prioritization workflow](assets/ai_guided_rna_design.svg)
 
+| 2.82 million sites screened | 57-fold enrichment | 46 of 161 recovered |
+| ---: | ---: | ---: |
+| Expression-supported strict computational negatives | Relative to random selection in the internal 1:200 benchmark | Computational positives within the Top 161 |
+
 This dry-lab project evaluates one decision layer in programmable RNA editing:
 choosing which sequence contexts should move forward to PUF-APOBEC experiments.
 The output is a ranked shortlist, not experimental proof of editing.
@@ -199,6 +203,32 @@ LoRA LAMAR improved locked-test AP from the baseline values to **0.171958**.
 
 ![Locked-test precision-recall curves](assets/PR_curves.png)
 
+### Candidate enrichment under a fixed experimental budget
+
+> **Takeaway:** When experimental capacity was limited to 161 candidates,
+> LAMAR recovered 46 computational positives, compared with approximately 0.8
+> expected from random selection.
+
+![Candidate enrichment under a fixed experimental budget](assets/candidate_enrichment.svg)
+
+A follow-up internal ranking benchmark used one computational positive for
+every 200 expression-supported strict computational negatives. The recommended
+rank-2 LoRA model was trained at a 1:100 positive-to-negative ratio. It did not
+use PUF motif compatibility to select, exclude or hard-mine negatives.
+
+| Experimental budget | Computational positives recovered | Precision |
+| ---: | ---: | ---: |
+| Top 10 candidates | 7 | 70.0% |
+| Top 50 candidates | 25 | 50.0% |
+| Top 100 candidates | 40 | 40.0% |
+| Top 161 candidates | 46 | 28.6% |
+
+The background prevalence was approximately 0.5%. Random selection of 161
+candidates would therefore recover approximately 0.8 computational positives.
+Recovering 46 corresponds to approximately **57-fold enrichment**. This result
+describes recovery of RNA-seq-derived computational labels, not confirmed
+PUF-APOBEC editing outcomes.
+
 ### Evaluation at realistic prevalence
 
 Training ratios do not represent screening prevalence. Raw sigmoid scores were
@@ -290,6 +320,12 @@ The model reduces experimental search space. It does not prove that a site
 will edit in a new biological context, identify the best PUF-binding sequence
 or establish causal recognition by an editor.
 
+For example, a team with capacity to test 50 candidates could use the ranking
+to define a fixed Top-50 panel. In the internal 1:200 benchmark, 25 of the
+Top-50 candidates were computational positives. This is an estimate of
+prioritization performance under the benchmark distribution, not a guarantee
+of prospective wet-lab yield.
+
 ### Future integration
 
 ![Proposed programmable RNA-editor design workflow](assets/future_design_pipeline.svg)
@@ -314,6 +350,11 @@ Known limitations include:
 - measurable metadata and sequence-composition bias;
 - no completed PUF-binding or off-target integration;
 - no prospective PUF-APOBEC validation in this repository.
+
+The follow-up 1:200 benchmark was subsequently used for LoRA-rank and
+training-ratio diagnostics. It is therefore an internal benchmark rather than
+a new independent locked test. A prospective experiment or untouched external
+cohort is required for confirmatory evaluation.
 
 Use “computational positive,” “strict computational negative” and “candidate
 for experimental follow-up.” Avoid language that implies experimentally
