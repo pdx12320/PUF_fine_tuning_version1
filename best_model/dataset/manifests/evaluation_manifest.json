@@ -1,0 +1,10 @@
+{
+  "status": "SUCCESS",
+  "selection": "Exact genomic_key membership from frozen ensemble predictions",
+  "rows": 16261,
+  "positives": 161,
+  "negatives": 16100,
+  "source_test_sha256": "2c68254486e90706fb605762400df39ebbfc7c07cf732ebf4bc596ff772ccca0",
+  "predictions_sha256": "3924e908f9e1aa582ec388b5c8fe5a8c12ec38200fa364f83c3d1cae9a45e424",
+  "output_sha256": "7db4832dc9b7379163960f49170addebcf5e545389d74ea8f9be54f865f4688e"
+}

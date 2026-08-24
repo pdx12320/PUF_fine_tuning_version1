@@ -1,0 +1,61 @@
+{
+  "status": "SUCCESS",
+  "created_utc": "2026-07-21T23:15:20Z",
+  "scientific_label_scope": "computational labels; not experimentally verified truth",
+  "reference": {
+    "genome": "GRCh38 primary assembly",
+    "annotation": "GENCODE v50 primary assembly"
+  },
+  "samples": {
+    "treated": ["T1", "T2", "T3"],
+    "control": ["C1", "C2", "C3"],
+    "alignment_input": "six MarkDuplicates BAMs"
+  },
+  "pileup_rules": {
+    "MAPQ_min": 30,
+    "base_quality_min": 20,
+    "usable_depth_min": 20,
+    "usable_depth": "filtered A+C+G+T",
+    "excluded_flags": ["unmapped", "secondary", "QC-failed", "duplicate", "supplementary"],
+    "collapse_overlapping_mates": true,
+    "max_depth": 1000000
+  },
+  "positive_definition": {
+    "name": "positive_main",
+    "corrected_editing_efficiency": "strictly >0.10",
+    "treated_coverage": ">=2/3 replicates at usable_depth>=20",
+    "control_coverage": ">=2/3 replicates at usable_depth>=20",
+    "control_median": "<=0.02",
+    "WGS_center": "absent from both VCF resources",
+    "sequence": "101 nt, transcript oriented, center index 50 is C"
+  },
+  "negative_definition": {
+    "name": "strict computational negative",
+    "coverage": "all six usable_depth>=20",
+    "editing": "all six target_alt_count=0",
+    "exclusions": ["positive centers", "broad candidate centers", "WGS variants", "low complexity"]
+  },
+  "low_complexity_rule": {
+    "logic": "OR",
+    "single_base_shannon_entropy_log2": "<1.20",
+    "homopolymer_run_nt": ">=20",
+    "phased_dinucleotide_repeat_fraction": ">=0.80"
+  },
+  "counts": {
+    "positive_main": 1513,
+    "positive_high_confidence": 1457,
+    "strict_negative_universe": 2821734,
+    "train_positive": 1028,
+    "dev_positive": 159,
+    "calibration_positive": 165,
+    "test_positive": 161
+  },
+  "leakage_assertions": {
+    "gene_cross_split": 0,
+    "exact_sequence_cross_split": 0,
+    "genomic_key_cross_split": 0,
+    "overlapping_window_cross_split": 0
+  },
+  "random_seed": 20260721,
+  "mappability": "NA_RESOURCE_MISSING"
+}
