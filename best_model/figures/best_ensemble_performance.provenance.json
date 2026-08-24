@@ -7,7 +7,8 @@
   "transformations": [
     "sort by frozen ensemble_rank",
     "sklearn precision_recall_curve",
-    "descriptive top-K counts"
+    "descriptive top-K counts",
+    "cumulative sum of fixed labels by ensemble rank"
   ],
   "uncertainty": "not shown; one fixed retrospective evaluation set",
   "python": "3.6.8",
