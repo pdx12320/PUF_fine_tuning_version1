@@ -68,6 +68,12 @@ Weights were selected on development hits@159, with development AP as the tiebre
 
 Configuration files are available in [best_model/configs](best_model/configs/).
 
+### Training-loss audit
+
+![Training and validation loss for the four frozen ensemble members](best_model/figures/ensemble_loss_curves.svg)
+
+Training loss decreased in every member. For the three members with recorded validation loss, the validation curves reached a minimum and then rose, indicating later-epoch overfitting in those trajectories. The original Rank-4 run did not log validation loss, so that curve is intentionally absent. Because the members used different train-negative ratios, the loss curves are convergence and overfitting diagnostics rather than a controlled comparison of model quality.
+
 ## Scientific boundary
 
 This repository reports computational labels, not experimentally verified positives or negatives. The 1:100 set was sampled deterministically from an already opened 1:200 test set, without using model scores to select negatives. It is therefore a retrospective internal evaluation, not fresh independent locked-test evidence.
@@ -94,6 +100,8 @@ Previous benchmark conclusions and figures were removed from the current reposit
 python best_model/scripts/plot_best_ensemble.py \
   --predictions best_model/results/test_1to100_predictions.tsv.gz \
   --output-dir best_model/figures
+
+MPLBACKEND=Agg python best_model/scripts/plot_loss_curves.py
 ```
 
 The plotting script records package versions, input SHA-256, transformations and figure provenance.

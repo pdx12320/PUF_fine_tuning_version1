@@ -26,6 +26,12 @@ It does not predict editing efficiency and does not replace experimental validat
 
 Common settings included binary cross-entropy, `pos_weight=1`, center pooling, head learning rate `1e-4`, LoRA dropout 0.05, head dropout 0.1, batch size 16, two-step gradient accumulation, warmup 0.03, no weight decay and seed 42.
 
+## Loss audit
+
+![Training and validation loss for the frozen ensemble members](figures/ensemble_loss_curves.svg)
+
+All four training-loss trajectories decreased. Validation loss was available for three members and increased after an earlier minimum. The original Rank-4 member did not record validation loss, and no value was reconstructed. These curves document convergence and possible later-epoch overfitting; absolute losses are not directly comparable because the members used different train-negative ratios.
+
 The development grid selected weights by maximizing hits@159. Development AP broke ties. The selected combination reached development AP 0.81936 and recovered 123 of 159 positives in the top 159.
 
 ## Evaluation result

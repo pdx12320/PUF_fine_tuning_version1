@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED",
+  "transformation": "Fields copied without smoothing or interpolation into ensemble_training_history.csv. Blank values indicate metrics absent from the source log.",
+  "sources": [
+    {
+      "member": "original_final",
+      "source_artifact": "lamar_binary_models/run_20260722T203752Z/logs/final_seed42.log",
+      "sha256": "b0e7c582eebe6a814854bddb72633a8cbb37da43c608371df120819c30872a25",
+      "checkpoint_sha256": "ebbd286fee562654022be67c62dade966b542d8212e8d59b8b46b2dba61216a8",
+      "missing_fields": ["dev_loss", "P@100", "hits@159"]
+    },
+    {
+      "member": "new_rank4",
+      "source_artifact": "lamar_p161_target/run_20260811T065110Z/models/mixed_nc_train1to100_rank4/history.csv",
+      "sha256": "e5312b1f893b81acb5f2d7b7d71061ae331bb511ae14f6cca7f312cd3c5fa573",
+      "checkpoint_sha256": "8194db7d8133c26584d533d137d12fed6ea5827b2d8f99dd90c99f4d93b64299"
+    },
+    {
+      "member": "new_rank2",
+      "source_artifact": "lamar_mixed_nc_train100/run_20260811T050314Z/models/mixed_nc_train1to100_rank2/history.csv",
+      "sha256": "a89ca5a726d1e042955288c8b7e670263080dd6ac05ad0c23101334aa3b5f74b",
+      "checkpoint_sha256": "7ef9dd1f681a351382cecbb0f77a02052d09af246b22f190db6f5ec84c1cd99e"
+    },
+    {
+      "member": "old_rank4_1to50",
+      "source_artifact": "lamar_negative_group_ratio_matrix/run_20260807T050315Z/models/old_random_train1to50/history.csv",
+      "sha256": "3a35fffe583c548ace0822dd95fd94f9aed981a337798d7c08090c33d5dbcd7c",
+      "checkpoint_sha256": "f2853ca269785c48e31075db964216228d1af037396fb7c38d57d5e5829ab84a"
+    }
+  ]
+}

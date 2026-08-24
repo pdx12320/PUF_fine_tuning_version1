@@ -60,6 +60,18 @@ def main() -> None:
     summary = json.loads((ROOT / "best_model" / "results" / "test_1to100_summary.json").read_text())
     assert summary["metrics"]["hits_at_161"] == 82
     assert abs(sum(summary["weights"].values()) - 1.0) < 1e-12
+
+    history_path = ROOT / "best_model" / "results" / "training_histories" / "ensemble_training_history.csv"
+    with history_path.open(newline="") as handle:
+        history = list(csv.DictReader(handle))
+    expected_history_rows = {"original_final": 7, "new_rank4": 4, "new_rank2": 5, "old_rank4_1to50": 6}
+    assert {member: sum(row["member"] == member for row in history) for member in expected_history_rows} == expected_history_rows
+    assert all(row["dev_loss"] == "" for row in history if row["member"] == "original_final")
+    assert all(row["dev_loss"] != "" for row in history if row["member"] != "original_final")
+    loss_provenance = json.loads((ROOT / "best_model" / "figures" / "ensemble_loss_curves.provenance.json").read_text())
+    assert loss_provenance["source_sha256"] == sha256(history_path)
+    for suffix in (".svg", ".png", ".pdf", ".alt.txt"):
+        assert (ROOT / "best_model" / "figures" / f"ensemble_loss_curves{suffix}").is_file()
     print("PUBLIC_EXPORT_VALIDATION_PASS")
 
 

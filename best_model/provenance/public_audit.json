@@ -13,5 +13,16 @@
     "genomic_key": 0,
     "exact_sequence_context": 0
   },
-  "top_k_hits": {"10": 9, "50": 42, "100": 66, "161": 82, "500": 114}
+  "top_k_hits": {"10": 9, "50": 42, "100": 66, "161": 82, "500": 114},
+  "training_loss_audit": {
+    "seed": 42,
+    "epochs_recorded": {
+      "original_final": 7,
+      "new_rank4": 4,
+      "new_rank2": 5,
+      "old_rank4_1to50": 6
+    },
+    "validation_loss_missing": ["original_final"],
+    "smoothing": "none"
+  }
 }

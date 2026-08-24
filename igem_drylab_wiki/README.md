@@ -74,6 +74,14 @@ All four members used pretrained LAMAR, center-token pooling, and Q/K/V/O LoRA. 
 
 The NC-matched component followed GC 60%, TC 28%, CC 8%, and AC 4%. PUF motif status was never used to define a negative. Ensemble weights were selected by development hits@159, with development average precision used only as a tiebreaker.
 
+### Did training converge?
+
+> **Takeaway:** Training loss decreased, but available validation-loss curves rose after an earlier minimum, making checkpoint selection important.
+
+![Training and validation loss for the four frozen LAMAR ensemble members](../best_model/figures/ensemble_loss_curves.svg)
+
+The original Rank-4 run did not log validation loss, so only its training curve is shown. The other three members show the expected distinction between fitting the training sample and generalizing to development data. Different train-negative ratios also change the absolute loss scale; the figure is therefore an optimization audit, not a model-performance ranking.
+
 ## Performance as a screening system
 
 > **Takeaway:** In the retrospective 1:100 evaluation, the ensemble recovered 82 of 161 computational positives within the top 161 candidates.
