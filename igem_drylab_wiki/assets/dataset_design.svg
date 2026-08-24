@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">Leakage-controlled computational dataset design</title>
+  <desc id="desc">Six RNA sequencing samples are recounted with one pileup rule. Computational positives and strict computational negatives pass the same sequence quality controls before grouping by gene, locus, overlapping window, and exact sequence.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#526B7F"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#173A55" flood-opacity="0.11"/></filter>
+  </defs>
+  <rect width="1200" height="470" rx="24" fill="#F7FAFC"/>
+  <text x="50" y="58" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#12344D">Leakage-controlled data for sequence-only learning</text>
+  <text x="50" y="91" font-family="Arial, sans-serif" font-size="17" fill="#526B7F">Coverage and annotation define trustworthy labels, but the model receives sequence alone.</text>
+
+  <g filter="url(#shadow)" font-family="Arial, sans-serif">
+    <rect x="50" y="135" width="205" height="215" rx="18" fill="#FFFFFF" stroke="#9FC0D3" stroke-width="2"/>
+    <rect x="295" y="135" width="205" height="215" rx="18" fill="#FFFFFF" stroke="#9FC0D3" stroke-width="2"/>
+    <rect x="540" y="135" width="260" height="215" rx="18" fill="#FFFFFF" stroke="#168983" stroke-width="2.5"/>
+    <rect x="840" y="135" width="310" height="215" rx="18" fill="#FFFFFF" stroke="#D56A32" stroke-width="2.5"/>
+  </g>
+  <path d="M255 243 H287" stroke="#526B7F" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M500 243 H532" stroke="#526B7F" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M800 243 H832" stroke="#526B7F" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <g font-family="Arial, sans-serif">
+    <text x="152" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#12344D">Six RNA-seq samples</text>
+    <g fill="#2878A7">
+      <circle cx="91" cy="220" r="16"/><circle cx="152" cy="220" r="16"/><circle cx="213" cy="220" r="16"/>
+    </g>
+    <g fill="#8EB3C8">
+      <circle cx="91" cy="270" r="16"/><circle cx="152" cy="270" r="16"/><circle cx="213" cy="270" r="16"/>
+    </g>
+    <text x="152" y="315" text-anchor="middle" font-size="15" fill="#526B7F">3 treated + 3 control</text>
+
+    <text x="397" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#12344D">Unified recounting</text>
+    <text x="320" y="216" font-size="15" fill="#526B7F">MAPQ ≥ 30</text>
+    <text x="320" y="244" font-size="15" fill="#526B7F">Base quality ≥ 20</text>
+    <text x="320" y="272" font-size="15" fill="#526B7F">Usable depth ≥ 20</text>
+    <text x="320" y="300" font-size="15" fill="#526B7F">Duplicate reads excluded</text>
+
+    <text x="670" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#12344D">Two audited label classes</text>
+    <rect x="565" y="198" width="210" height="58" rx="12" fill="#E6F4F1"/>
+    <text x="670" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#116B66">1,513 computational positives</text>
+    <text x="670" y="242" text-anchor="middle" font-size="13" fill="#526B7F">corrected efficiency &gt; 0.10</text>
+    <rect x="565" y="270" width="210" height="58" rx="12" fill="#EAF2F8"/>
+    <text x="670" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#246A91">2,821,734 strict negatives</text>
+    <text x="670" y="314" text-anchor="middle" font-size="13" fill="#526B7F">all-six depth ≥ 20; target ALT = 0</text>
+
+    <text x="995" y="175" text-anchor="middle" font-size="20" font-weight="700" fill="#12344D">Group before splitting</text>
+    <g font-size="14" text-anchor="middle" font-weight="700">
+      <rect x="870" y="199" width="110" height="42" rx="9" fill="#FBEADF"/><text x="925" y="225" fill="#93431B">GENE</text>
+      <rect x="1010" y="199" width="110" height="42" rx="9" fill="#FBEADF"/><text x="1065" y="225" fill="#93431B">LOCUS</text>
+      <rect x="870" y="257" width="110" height="42" rx="9" fill="#FBEADF"/><text x="925" y="283" fill="#93431B">WINDOW</text>
+      <rect x="1010" y="257" width="110" height="42" rx="9" fill="#FBEADF"/><text x="1065" y="283" fill="#93431B">SEQUENCE</text>
+    </g>
+    <text x="995" y="327" text-anchor="middle" font-size="14" fill="#526B7F">No cross-split overlap in the public files</text>
+  </g>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="124" y="390" width="952" height="46" rx="23" fill="#12344D"/>
+    <text x="600" y="419" text-anchor="middle" font-size="16" fill="#FFFFFF">Label construction uses coverage and annotations  •  LAMAR input uses only the 101-nt sequence context</text>
+  </g>
+</svg>
