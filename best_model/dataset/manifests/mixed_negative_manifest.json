@@ -1,0 +1,30 @@
+{
+  "status": "SUCCESS",
+  "positive_definition": "frozen CU5.17 positive_main; corrected editing efficiency >0.10",
+  "negative_invariants": "all six usable depths >=20; all six target-alt counts=0; WGS center absent; low-complexity PASS",
+  "puf_motif_used": false,
+  "seed": 42,
+  "training": {
+    "positive": 1028,
+    "negative": 102800,
+    "ratio": "1:100",
+    "components": {
+      "nc_matched_half": {
+        "rows": 51400,
+        "NC_counts": {"GC": 30840, "TC": 14392, "CC": 4112, "AC": 2056},
+        "target_fraction": {"GC": 0.60, "TC": 0.28, "CC": 0.08, "AC": 0.04}
+      },
+      "random_nc_half": {
+        "rows": 51400,
+        "NC_counts": {"GC": 9823, "TC": 12500, "CC": 17228, "AC": 11849}
+      }
+    },
+    "sampling": "without replacement; cross-component genomic and exact-sequence duplicates excluded"
+  },
+  "evaluation": {
+    "development": {"positive": 159, "negative": 1590, "ratio": "1:10"},
+    "retrospective_test": {"positive": 161, "negative": 16100, "ratio": "1:100"},
+    "negative_policy": "fixed random-NC strict negatives"
+  },
+  "external_mappability": "NA_RESOURCE_MISSING"
+}

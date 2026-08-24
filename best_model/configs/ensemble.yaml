@@ -1,0 +1,32 @@
+model_name: lamar_four_model_rank_score_ensemble
+input:
+  sequence_length_nt: 101
+  transcript_oriented: true
+  center_index_zero_based: 50
+  center_base: C
+output:
+  type: candidate_ranking_score
+  calibrated_probability: false
+rank_transform:
+  scope: evaluation_candidate_set
+  method: percentile_rank
+  ties: first
+weights:
+  original_final_rank4_random_1to10: 0.50
+  new_rank4_mixed_nc_1to100: 0.30
+  new_rank2_mixed_nc_1to100: 0.10
+  old_rank4_random_1to50: 0.10
+weight_selection:
+  split: development
+  primary_criterion: hits_at_159
+  tiebreaker: average_precision
+  simplex_step: 0.10
+evaluation:
+  ratio: 1:100
+  seed: 42
+  positives: 161
+  negatives: 16100
+  status: retrospective_internal_evaluation
+  limitation: >-
+    The 1:100 set is a deterministic subset of an already opened 1:200 test.
+    It is not fresh independent locked-test evidence.

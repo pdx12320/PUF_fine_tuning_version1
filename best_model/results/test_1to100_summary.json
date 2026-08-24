@@ -1,0 +1,31 @@
+{
+  "status": "SUCCESS",
+  "evaluation": "retrospective 1:100 internal evaluation",
+  "selection": "All 161 positives retained; 16,100 negatives sampled without replacement from the frozen 1:200 parent using NumPy default_rng seed 42 before score evaluation.",
+  "ensemble": "Within-set percentile ranks with method=first and frozen development-selected weights.",
+  "weights": {
+    "new_rank4": 0.3,
+    "new_rank2": 0.1,
+    "old_rank4_1to50": 0.1,
+    "original_final": 0.5
+  },
+  "source_artifact_sha256": "a20e6df5ac6d34bbe16e58b5b867a44645015c123b4f3fc736d2b2bbe95a9ec6",
+  "metrics": {
+    "positive": 161,
+    "negative": 16100,
+    "prevalence": 0.009900990099009901,
+    "AP": 0.5216299349989296,
+    "PR_AUC": 0.5205791527413957,
+    "ROC_AUC": 0.9559939817136685,
+    "hits_at_10": 9,
+    "P_at_10": 0.9,
+    "hits_at_50": 42,
+    "P_at_50": 0.84,
+    "hits_at_100": 66,
+    "P_at_100": 0.66,
+    "hits_at_161": 82,
+    "P_at_161": 0.5093167701863354,
+    "hits_at_500": 114,
+    "P_at_500": 0.228
+  }
+}

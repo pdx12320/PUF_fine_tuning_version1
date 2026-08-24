@@ -1,0 +1,1 @@
+Two-panel performance figure for the four-model LAMAR ensemble on 161 computational positives and 16,100 strict computational negatives. The precision-recall curve has average precision 0.522. Precision at K is 0.90 at 10, 0.84 at 50, 0.66 at 100, 0.509 at 161, and 0.228 at 500.

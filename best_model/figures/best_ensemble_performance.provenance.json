@@ -1,0 +1,17 @@
+{
+  "source": "../results/test_1to100_predictions.tsv.gz",
+  "source_sha256": "3924e908f9e1aa582ec388b5c8fe5a8c12ec38200fa364f83c3d1cae9a45e424",
+  "rows": 16261,
+  "positives": 161,
+  "negatives": 16100,
+  "transformations": [
+    "sort by frozen ensemble_rank",
+    "sklearn precision_recall_curve",
+    "descriptive top-K counts"
+  ],
+  "uncertainty": "not shown; one fixed retrospective evaluation set",
+  "python": "3.6.8",
+  "matplotlib": "3.2.1",
+  "pandas": "1.1.5",
+  "scikit_learn": "0.22.2.post1"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "sequence_length": 101,
+  "center_index": 50,
+  "center_base": "C",
+  "counts": {
+    "train": {"positive": 1028, "negative": 102800},
+    "development": {"positive": 159, "negative": 1590},
+    "retrospective_test": {"positive": 161, "negative": 16100}
+  },
+  "cross_split_overlap": {
+    "gene_id": 0,
+    "genomic_key": 0,
+    "exact_sequence_context": 0
+  },
+  "top_k_hits": {"10": 9, "50": 42, "100": 66, "161": 82, "500": 114}
+}
